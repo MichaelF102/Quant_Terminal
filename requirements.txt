@@ -13,7 +13,7 @@ numpy>=1.24.0,<2.0.0
 pyarrow>=14.0.0
 requests>=2.31.0
 beautifulsoup4>=4.12.0
-# tradingview-screener: removed from PyPI (Dec 2026). Code degrades gracefully without it.
+# TradingView screener: services/tv_scanner.py (uses requests; PyPI package was removed)
 
 # Quantitative Visualization & Multi-Panel Charting
 plotly>=5.18.0

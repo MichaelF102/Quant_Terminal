@@ -10,12 +10,7 @@ import logging
 from typing import Any, Dict, Optional
 import pandas as pd
 import streamlit as st
-try:
-    from tradingview_screener import Query, col
-    TV_AVAILABLE = True
-except ImportError:  # package was pulled from PyPI; screener features degrade gracefully
-    Query = col = None
-    TV_AVAILABLE = False
+from services.tv_scanner import Query, col
 
 from utils.validation import safe_float
 
@@ -60,9 +55,6 @@ def get_tradingview_snapshot(
     }
 
     if not clean_sym or clean_sym in ("^NSEI", "^BSESN", "GSPC"):
-        return empty_res
-
-    if not TV_AVAILABLE:
         return empty_res
 
     try:
@@ -159,7 +151,7 @@ def get_industry_peers(
     limit: int = 10,
 ) -> pd.DataFrame:
     """Fetch top market-cap peers in the same sector/market with comprehensive fundamental metrics."""
-    if not sector or not TV_AVAILABLE:
+    if not sector:
         return pd.DataFrame()
     try:
         q = (
