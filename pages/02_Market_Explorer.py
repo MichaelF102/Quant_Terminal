@@ -25,7 +25,12 @@ _root = Path(__file__).resolve().parent.parent
 if str(_root) not in sys.path:
     sys.path.insert(0, str(_root))
 
-from tradingview_screener import Query, col
+try:
+    from tradingview_screener import Query, col
+    TV_AVAILABLE = True
+except ImportError:  # package was pulled from PyPI; screener features degrade gracefully
+    Query = col = None
+    TV_AVAILABLE = False
 from utils.helper import (
     inject_custom_theme,
     load_data,
@@ -63,6 +68,9 @@ def run_tradingview_screener(
     limit: int = 50,
 ) -> tuple[int, pd.DataFrame]:
     """Execute multi-condition query against TradingView Screener API."""
+    if not TV_AVAILABLE:
+        st.info("TradingView Screener is unavailable in this deployment (the tradingview-screener package could not be installed).")
+        return 0, pd.DataFrame()
     try:
         q = Query().set_markets(market)
         cols = [
@@ -646,6 +654,9 @@ def run_tradingview_technical_screener(
     limit: int = 50,
 ) -> tuple[int, pd.DataFrame]:
     """Execute multi-indicator technical query against TradingView Screener API."""
+    if not TV_AVAILABLE:
+        st.info("TradingView Screener is unavailable in this deployment (the tradingview-screener package could not be installed).")
+        return 0, pd.DataFrame()
     try:
         q = Query().set_markets(market)
         cols = [
